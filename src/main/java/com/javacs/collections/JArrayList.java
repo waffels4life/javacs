@@ -40,8 +40,8 @@ public class JArrayList<T> {
             throw new IllegalArgumentException("List must not be null or empty");
         }
 
-        T min = list.get(0);
-        T max = list.get(0);
+        T min = list.getFirst();
+        T max = list.getFirst();
 
         for (T item : list) {
             if (item.compareTo(min) < 0) min = item;
@@ -52,14 +52,28 @@ public class JArrayList<T> {
     }
 
     /**
-     * <h5>List[T]</h5>
+     * <h3>List[T]</h3>
      * <p>The list interface is a part of java.util package.</p>
      * <p>Represent an order collection of elements and maintain that orders.</p>
      * <p>It allows duplicate elements and multiple null values in implementation.</p>
+     *
+     * <h5>Size vs Capacity</h5>
+     * <p>size: the number of elements we actually have in array.</p>
+     * <p>capacity: the number of elements array can hold without growing.</p>
+     *
+     * Internal Array (capacity = 10)
+     *
+     * +------+------+------+------+------+------+------+------+------+------+
+     * | 1001 | 1002 | 1003 | null | null | null | null | null | null | null |
+     * +------+------+------+------+------+------+------+------+------+------+
+     *    ↑      ↑      ↑
+     *    └──────┴──────┴─────── size = 3
+     *
+     *
      */
 
 
-    List<T> mylist = new ArrayList<T>();
+    List<T> mylist = new ArrayList<T>(10);
     private void mainMethods() {
         List<Integer> integerList = new ArrayList<>();
 
