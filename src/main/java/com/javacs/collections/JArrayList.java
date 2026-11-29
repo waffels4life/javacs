@@ -51,15 +51,15 @@ public class JArrayList<T> {
         System.out.println("Min: " + min + ", Max: " + max);
     }
 
-    /**
-     * <h3>List[T]</h3>
-     * <p>The list interface is a part of java.util package.</p>
-     * <p>Represent an order collection of elements and maintain that orders.</p>
-     * <p>It allows duplicate elements and multiple null values in implementation.</p>
+    /*
+     * List[T]
+     * The list interface is a part of java.util package.
+     * Represent an order collection of elements and maintain that orders.
+     * It allows duplicate elements and multiple null values in implementation.
      *
-     * <h5>Size vs Capacity</h5>
-     * <p>size: the number of elements we actually have in array.</p>
-     * <p>capacity: the number of elements array can hold without growing.</p>
+     * Size vs Capacity
+     * size: the number of elements we actually have in array.
+     * capacity: the number of elements array can hold without growing.
      *
      * Internal Array (capacity = 10)
      *
@@ -68,7 +68,6 @@ public class JArrayList<T> {
      * +------+------+------+------+------+------+------+------+------+------+
      *    ↑      ↑      ↑
      *    └──────┴──────┴─────── size = 3
-     *
      *
      */
 
