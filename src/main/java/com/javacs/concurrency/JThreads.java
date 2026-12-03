@@ -656,4 +656,23 @@ public class JThreads {
         CompletableFuture<Integer> completableFuture =
                 CompletableFuture.supplyAsync(this::getInt);
     }
+
+    /*
+     * ThreadLocal >> store data that will be accessible only by a specific thread.
+     *
+     * we can imagine that ThreadLocal stores data inside a map with the thread as the key.
+     */
+    ThreadLocal<Integer> integerThreadLocal = new ThreadLocal<>();
+    ThreadLocal<Boolean> booleanThreadLocal = ThreadLocal.withInitial(() -> true);
+    private void threadLocal() {
+        integerThreadLocal.set(0x1);
+        Integer result;
+        try {
+            result = integerThreadLocal.get();
+        }
+        finally {
+            integerThreadLocal.remove();
+        }
+    }
+
 }
