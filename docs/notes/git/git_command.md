@@ -45,7 +45,7 @@
 
 **Warning:** `git reset --hard` can permanently discard uncommitted work and should be used carefully.
 
-`N` represents the number of commits to move backward. For example, `
+`N` represents the number of commits to move backward.
 
 ## 5. Stashing Changes
 
