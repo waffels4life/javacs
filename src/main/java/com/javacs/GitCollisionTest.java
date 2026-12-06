@@ -1,7 +1,7 @@
 package com.javacs;
 
 public final class GitCollisionTest {
-    private int number = 0;
+    private int number = 1;
 
     public int getNumber() {
         return number;
