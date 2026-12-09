@@ -23,23 +23,15 @@ public final class Knapsack {
         int n = items.length;
 
         /*
-                Capacity (j)
-                  0   1   2   3   4   5
-                +---+---+---+---+---+---+
-        Item 0  | 0 | 0 | 0 | 0 | 0 | 0 |
-                +---+---+---+---+---+---+
-        Item 1  | 0 | 0 |12 |12 |12 |12 |
-                +---+---+---+---+---+---+
-        Item 2  | 0 |10 |12 |22 |22 |22 |
-                +---+---+---+---+---+---+
-        Item 3  | 0 |10 |12 |22 |30 |32 |
-                +---+---+---+---+---+---+
-        Item 4  | 0 |10 |15 |25 |30 |37 |
-                +---+---+---+---+---+---+
-
-                dp[i][j] = Maximum value using first i items
-                           with knapsack capacity j.
-        */
+         * Capacity
+         *         0  1  2  3  4  5
+         *
+         * Item 0  0  0  0  0  0  0
+         * Item 1  0  0  0  0  0  0
+         * Item 2  0  0  0  0  0  0
+         * Item 3  0  0  0  0  0  0
+         * Item 4  0  0  0  0  0  0
+         */
         int[][] dp = new int[n + 1][capacity + 1];
 
         for (int i = 1; i <= n; i++) {
