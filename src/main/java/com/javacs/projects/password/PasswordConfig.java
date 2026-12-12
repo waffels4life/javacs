@@ -9,7 +9,7 @@ public final class PasswordConfig {
     private final boolean includeNumbers;
     private final boolean includeSymbol;
 
-    private PasswordConfig(int length,
+    public PasswordConfig(int length,
                            boolean includeUppercase,
                            boolean includeNumbers,
                            boolean includeSymbol) {
