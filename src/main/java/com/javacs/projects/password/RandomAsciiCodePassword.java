@@ -26,8 +26,7 @@ public final class RandomAsciiCodePassword implements PasswordGenerator {
         this.passwordConfig = Objects.requireNonNull(passwordConfig);
     }
 
-    @Override
-    public void generate() {
+    @Override public void generate() {
         validateConfiguration(passwordConfig);
 
         List<Character> pool = new ArrayList<>();
@@ -37,20 +36,20 @@ public final class RandomAsciiCodePassword implements PasswordGenerator {
 
         addCharacterSet(
                 pool, result, UPPERCASE,
-                passwordConfig.isIncludeUpperCase()
+                passwordConfig.includeUpperCase()
         );
 
         addCharacterSet(
                 pool, result, NUMBERS,
-                passwordConfig.isIncludeNumbers()
+                passwordConfig.includeNumbers()
         );
 
         addCharacterSet(
                 pool, result, SYMBOLS,
-                passwordConfig.isIncludeSymbol()
+                passwordConfig.includeSymbol()
         );
 
-        int remaining = passwordConfig.getLength() - result.size();
+        int remaining = passwordConfig.length() - result.size();
 
         for (int i = 0; i < remaining; i++) {
             result.add(pool.get(RANDOM.nextInt(pool.size())));
@@ -105,7 +104,7 @@ public final class RandomAsciiCodePassword implements PasswordGenerator {
     }
 
     private static void validateConfiguration(PasswordConfig config) {
-        if (config.getLength() <= 0) {
+        if (config.length() <= 0) {
             throw new IllegalArgumentException(
                     "Password length must be positive."
             );
@@ -113,11 +112,11 @@ public final class RandomAsciiCodePassword implements PasswordGenerator {
 
         int requiredCharacters = 1;
 
-        if (config.isIncludeUpperCase()) requiredCharacters++;
-        if (config.isIncludeNumbers()) requiredCharacters++;
-        if (config.isIncludeSymbol()) requiredCharacters++;
+        if (config.includeUpperCase()) requiredCharacters++;
+        if (config.includeNumbers()) requiredCharacters++;
+        if (config.includeSymbol()) requiredCharacters++;
 
-        if (config.getLength() < requiredCharacters) {
+        if (config.length() < requiredCharacters) {
             throw new IllegalArgumentException(
                     "Password length is too short for selected character sets."
             );

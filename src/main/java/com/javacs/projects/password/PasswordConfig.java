@@ -1,40 +1,9 @@
 package com.javacs.projects.password;
 
-import java.util.Objects;
-
-public final class PasswordConfig {
-
-    private final int length;
-    private final boolean includeUpperCase;
-    private final boolean includeNumbers;
-    private final boolean includeSymbol;
-
-    public PasswordConfig(int length,
-                           boolean includeUppercase,
-                           boolean includeNumbers,
-                           boolean includeSymbol) {
-
-        this.length = length;
-        this.includeUpperCase = includeUppercase;
-        this.includeNumbers = includeNumbers;
-        this.includeSymbol = includeSymbol;
-    }
-
-    public int getLength() {
-        return length;
-    }
-
-    public boolean isIncludeUpperCase() {
-        return includeUpperCase;
-    }
-
-    public boolean isIncludeNumbers() {
-        return includeNumbers;
-    }
-
-    public boolean isIncludeSymbol() {
-        return includeSymbol;
-    }
+public record PasswordConfig(int length,
+                             boolean includeUpperCase,
+                             boolean includeNumbers,
+                             boolean includeSymbol) {
 
     public static class Builder {
         private int length;
