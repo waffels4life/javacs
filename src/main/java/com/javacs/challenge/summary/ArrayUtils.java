@@ -4,11 +4,10 @@ import java.util.Arrays;
 import java.util.Objects;
 
 public final class ArrayUtils {
+
+    private ArrayUtils() {}
     private static int findMax(int[] array) {
-        Objects.requireNonNull(array);
-        if (array.length == 0) {
-            throw new IllegalArgumentException("array is empty");
-        }
+        requireNonEmpty(array);
         int max = array[0];
 
         for (int number : array) {
@@ -19,10 +18,7 @@ public final class ArrayUtils {
     }
 
     private static int findMin(int[] array) {
-        Objects.requireNonNull(array);
-        if (array.length == 0) {
-            throw new IllegalArgumentException("array is empty");
-        }
+        requireNonEmpty(array);
         int min = array[0];
 
         for (int number : array) {
@@ -33,10 +29,7 @@ public final class ArrayUtils {
     }
 
     private static double findAverage(int[] array) {
-        Objects.requireNonNull(array);
-        if (array.length == 0) {
-            throw new IllegalArgumentException("array is empty");
-        }
+        requireNonEmpty(array);
 
         long total = 0;
         for (int number : array) {
@@ -62,8 +55,7 @@ public final class ArrayUtils {
     }
 
     private static int[] reverse(int[] array) {
-        Objects.requireNonNull(array);
-        if (array.length == 0) return array;
+        requireNonEmpty(array);
 
         int temp;
         for (int i = 0; i < array.length / 2; i++) {
@@ -73,6 +65,13 @@ public final class ArrayUtils {
         }
 
         return array;
+    }
+
+    private static void requireNonEmpty(int[] array) {
+        Objects.requireNonNull(array, "array must not be null");
+        if (array.length == 0) {
+            throw new IllegalArgumentException("array is empty");
+        }
     }
 
     public static void main(String[] args) {
