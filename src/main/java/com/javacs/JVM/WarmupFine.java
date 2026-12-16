@@ -1,6 +1,6 @@
 package com.javacs.JVM;
 
-public class WarmupDemo {
+public class WarmupFine {
 
     static long work(int n) {
         long sum = 0;
@@ -13,18 +13,17 @@ public class WarmupDemo {
     public static void main(String[] args) {
         long sink = 0;
 
-        for (int round = 1; round <= 30; round++) {
+        for (int batch = 1; batch <= 60; batch++) {
             long start = System.nanoTime();
 
-            for (int k = 0; k < 200; k++) {
+            for (int k = 0; k < 5; k++) {
                 sink += work(10_000);
             }
 
-            long elapsedMs = (System.nanoTime() - start) / 1_000_000;
-            System.out.println("Round " + round + ": " + elapsedMs + " ms");
+            long micros = (System.nanoTime() - start) / 1_000;
+            System.out.println("Batch " + batch + ": " + micros + " us");
         }
 
-        // Print the result so the JVM cannot remove the work as dead code
         System.out.println("Sink: " + sink);
     }
 }
