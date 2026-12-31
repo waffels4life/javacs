@@ -1,5 +1,7 @@
 package com.javacs.dataMining;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,7 +10,7 @@ import java.util.List;
 
 public class CsvReader {
 
-    public static List<Sample> read(Path path) throws IOException {
+    public static @NotNull List<Sample> read(Path path) throws IOException {
         List<Sample> dataset = new ArrayList<>();
 
         for (String line : Files.readAllLines(path)) {
