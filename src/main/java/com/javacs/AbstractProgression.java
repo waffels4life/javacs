@@ -1,0 +1,30 @@
+package com.javacs;
+
+public abstract class AbstractProgression {
+    protected long current;
+    public AbstractProgression() {
+        this(0);
+    }
+
+    public AbstractProgression(long start) {
+        this.current = start;
+    }
+
+    public long nextValue() {
+        long answer = current;
+        advanced();
+        return answer;
+    }
+
+
+
+    public void printProgression(int n) {
+        System.out.println(nextValue());
+        for (int j = 1; j < n; j++) {
+            System.out.print(" " + nextValue());
+            System.out.println();
+        }
+    }
+
+    protected abstract void advanced();
+}
